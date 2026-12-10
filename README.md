@@ -1,5 +1,5 @@
 # Call for Open Collaboration: The 2027 Pacific Rim ENSO Baseline, Digital Twin & Community Resilience Initiative
-
+[![DOI](https://zenodo.org/badge/github/1491030929.svg)](https://doi.org/10.5281/zenodo.25043027)
 **Host:** Oceanography and Atmospheric Dynamics Research Group (`https://earth.1973911.xyz/`)  
 **Pilot Cycle:** December 2026 – December 2027  
 **Framework:** Open Science, FAIR Data, Zero-APC Open Access  
