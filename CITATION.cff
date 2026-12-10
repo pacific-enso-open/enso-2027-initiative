@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this initiative framework, data, or reports, please cite it as below."
+title: "2027 Pacific Rim ENSO Baseline, Digital Twin & Community Resilience Initiative"
+authors:
+  - family-names: "Lai"
+    given-names: "Sirong"
+    orcid: "https://orcid.org/0009-0008-0094-776X"
+    affiliation: "Oceanography and Atmospheric Dynamics Research Group"
+url: "https://earth.1973911.xyz/"
+repository-code: "https://github.com/pacific-enso-open/enso-2027-initiative"
+license: MIT
