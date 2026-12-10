@@ -88,5 +88,5 @@ We operate **asynchronously via GitHub**, with occasional, ad-hoc online sync ca
 **Get Involved:**
 * **Website & AOSF Portal:** `https://earth.1973911.xyz/`
 * **Repository & Open Tasks:** `https://github.com/pacific-enso-open/enso-2027-initiative/issues`
-* **Data Archive:** `Coming soon (Zenodo Community)`
+* **Data Archive:** `https://zenodo.org/communities/pacific-enso-open`
 * **Contact:** `oceanographyoaad@126.com`
