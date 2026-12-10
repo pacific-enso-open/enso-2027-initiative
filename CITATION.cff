@@ -1,11 +1,28 @@
 cff-version: 1.2.0
-message: "If you use this initiative framework, data, or reports, please cite it as below."
-title: "2027 Pacific Rim ENSO Baseline, Digital Twin & Community Resilience Initiative"
+message: "If you use this software or reference AOSF Vol. 1, No. 1, please cite it using the metadata below."
+type: software
+title: "Pacific ENSO Open: 2027 Initiative & AOSF Vol. 1, No. 1"
+version: "1.0.0"
+date-released: 2026-12-11
+url: "https://github.com/pacific-enso-open/enso-2027-initiative"
+repository-code: "https://github.com/pacific-enso-open/enso-2027-initiative"
+license: MIT
 authors:
   - family-names: "Lai"
     given-names: "Sirong"
     orcid: "https://orcid.org/0009-0008-0094-776X"
-    affiliation: "Oceanography and Atmospheric Dynamics Research Group"
-url: "https://earth.1973911.xyz/"
-repository-code: "https://github.com/pacific-enso-open/enso-2027-initiative"
-license: MIT
+    affiliation: "Oceanography and Atmospheric Dynamics Research Group (OAD)"
+preferred-citation:
+  type: article
+  title: "Atmospheric and Oceanic Science Frontiers (AOSF), Vol. 1, No. 1 (Inaugural Issue)"
+  authors:
+    - family-names: "Lai"
+      given-names: "Sirong"
+      orcid: "https://orcid.org/0009-0008-0094-776X"
+  journal: "Atmospheric and Oceanic Science Frontiers"
+  volume: 1
+  issue: 1
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25065716"
+  url: "https://zenodo.org/records/25065716"
