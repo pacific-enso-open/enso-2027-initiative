@@ -1,0 +1,98 @@
+PHASE2_FIT
+months=538 start=1982-01-01 end=2026-10-01
+observations=results/processed/observations_monthly.csv synthetic_data=False
+CENTERED_LIMITATION: asymptotically inconsistent diagonal damping and MA(1) residuals for stationary stochastic linear systems; historical sensitivity only, not main estimation or white-noise tests.
+FORWARD_DIAGNOSTICS: all models identify Euler maps M=I+A_Euler; continuous-equivalent diagnostics use logm(M), never expm(A_Euler).
+model   scheme estimator         aic         bic  converged
+   M1  forward       ols 2237.513638 2267.515624       True
+   M1  forward       mle 2237.513638 2267.515624       True
+   M2  forward       ols 2232.859119 2271.433102       True
+   M2  forward       mle 2232.597223 2271.171206       True
+   M3  forward       ols 2216.844832 2255.418815       True
+   M3  forward       mle 2213.071751 2251.645734       True
+   M1 centered       ols 1659.052143 1689.041082       True
+   M1 centered       mle 1659.052143 1689.041082       True
+   M2 centered       ols 1654.937072 1693.494280       True
+   M2 centered       mle 1654.490750 1693.047958       True
+   M3 centered       ols 1633.117063 1671.674271       True
+   M3 centered       mle 1627.593277 1666.150484       True
+M1_FORWARD_OLS
+model                                                                    M1
+scheme                                                              forward
+estimator                                                               ols
+R                                                                 -0.078333
+F1                                                                 0.019761
+F2                                                                 1.363685
+epsilon                                                            0.012772
+q_TT                                                               0.058029
+q_Th                                                               0.143471
+q_hh                                                               4.123078
+covariance_dof                                                          533
+regression_coefficients                                                   4
+likelihood_q_TT                                                    0.057596
+likelihood_q_Th                                                    0.142402
+likelihood_q_hh                                                    4.092366
+log_likelihood                                                 -1111.756819
+aic                                                             2237.513638
+bic                                                             2267.515624
+n_observations                                                          537
+n_parameters                                                              7
+converged                                                              True
+message                            OLS completed without coefficient bounds
+growth_rate_per_month                                              -0.03262
+angular_frequency_rad_per_month                                    0.166957
+natural_period_months                                             37.633472
+eigenvalue_real_max                                                -0.03262
+eigenvalue_real_min                                                -0.03262
+b                                                                       NaN
+c                                                                       NaN
+R0                                                                      NaN
+Rc                                                                      NaN
+Rs                                                                      NaN
+subharmonic_flip                                                        NaN
+floquet_multiplier_real_max                                             NaN
+floquet_multiplier_real_min                                             NaN
+floquet_max_multiplier                                                  NaN
+floquet_min_multiplier                                                  NaN
+M1_FORWARD_MLE
+model                                                                             M1
+scheme                                                                       forward
+estimator                                                                        mle
+R                                                                          -0.078333
+F1                                                                          0.019761
+F2                                                                          1.363685
+epsilon                                                                     0.012772
+q_TT                                                                        0.058029
+q_Th                                                                        0.143471
+q_hh                                                                        4.123078
+covariance_dof                                                                   533
+regression_coefficients                                                            4
+likelihood_q_TT                                                             0.057596
+likelihood_q_Th                                                             0.142402
+likelihood_q_hh                                                             4.092366
+log_likelihood                                                          -1111.756819
+aic                                                                      2237.513638
+bic                                                                      2267.515624
+n_observations                                                                   537
+n_parameters                                                                       7
+converged                                                                       True
+message                            Unconstrained iterative SUR converged after 1 ...
+growth_rate_per_month                                                       -0.03262
+angular_frequency_rad_per_month                                             0.166957
+natural_period_months                                                      37.633472
+eigenvalue_real_max                                                         -0.03262
+eigenvalue_real_min                                                         -0.03262
+b                                                                                NaN
+c                                                                                NaN
+R0                                                                               NaN
+Rc                                                                               NaN
+Rs                                                                               NaN
+subharmonic_flip                                                                 NaN
+floquet_multiplier_real_max                                                      NaN
+floquet_multiplier_real_min                                                      NaN
+floquet_max_multiplier                                                           NaN
+floquet_min_multiplier                                                           NaN
+wrote=results/tables/phase2_parameters.csv
+wrote=results/tables/phase2_bootstrap_ci.csv
+wrote=results/processed/phase2_residuals.csv
+wrote=results/phase2_fits.json

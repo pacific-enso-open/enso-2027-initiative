@@ -1,0 +1,715 @@
+{
+  "estimation_sample": {
+    "start": "1982-01-01",
+    "end": "2026-10-01",
+    "months": 538,
+    "climatology": "full-period calendar-month mean; descriptive only, not used in hindcast",
+    "observations_path": "results/processed/observations_monthly.csv",
+    "data_dir": "data/raw",
+    "synthetic_data": false
+  },
+  "methodology": {
+    "main_scheme": "forward",
+    "centered_difference": "(states[2:] - states[:-2]) / delta_months",
+    "centered_limitation": "For a stationary stochastic linear system, centered-difference OLS diagonal damping is asymptotically inconsistent and residuals are MA(1); centered fits are historical sensitivity checks only, not main estimation or white-noise tests.",
+    "forward_identification": "all models identify discrete monthly Euler maps; transition_matrix = I + A_Euler",
+    "continuous_equivalent_diagnostics": "A_c = logm(I + A_Euler) for M1/M2; fitted Euler matrices are never exponentiated",
+    "M2_forward_transition": "local Euler linearization at the origin; nonlinear ensemble propagation uses the full Euler step",
+    "M3_forward_phase": "2*pi*(month-0.5)/12, identical in estimation, Euler propagation and KF transitions",
+    "M3_floquet_exponents": "ln(abs(multiplier))/12 from the 12-month Euler monodromy in month^-1; multiplier real parts reported separately",
+    "MLE": "unconstrained iterative SUR with profiled Gaussian covariance E'E/N; no hard coefficient bounds",
+    "filter_covariance": "Q = E'E/(N-k), k=4 for M1 and k=6 for M2/M3",
+    "likelihood_covariance": "E'E/N, used for likelihood/AIC/BIC and never replaced by filter Q",
+    "bootstrap": "non-circular moving blocks with starts in [0, n_rows-block_length]; full 12-month blocks supported for M3; independent SeedSequence streams for OLS and MLE",
+    "bootstrap_seed_entropy": [
+      20261211,
+      "model_index",
+      "scheme_index",
+      "estimator_index"
+    ]
+  },
+  "output_paths": {
+    "parameters": "results/tables/phase2_parameters.csv",
+    "bootstrap_ci": "results/tables/phase2_bootstrap_ci.csv",
+    "residuals": "results/processed/phase2_residuals.csv",
+    "fits": "results/phase2_fits.json"
+  },
+  "fits": [
+    {
+      "model": "M1",
+      "scheme": "forward",
+      "estimator": "ols",
+      "params": {
+        "R": -0.07833253518495673,
+        "F1": 0.01976050944854317,
+        "F2": 1.3636846025479563,
+        "epsilon": 0.012771589544858405
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.05802861290893681,
+          0.14347081685836963
+        ],
+        [
+          0.14347081685836963,
+          4.123078194408638
+        ]
+      ],
+      "covariance_dof": 533,
+      "likelihood_covariance": [
+        [
+          0.05759636998224082,
+          0.1424021329339125
+        ],
+        [
+          0.1424021329339125,
+          4.092366252550846
+        ]
+      ],
+      "log_likelihood": -1111.7568188467435,
+      "aic": 2237.513637693487,
+      "bic": 2267.515624355049,
+      "n_parameters": 7,
+      "n_observations": 537,
+      "converged": true,
+      "message": "OLS completed without coefficient bounds",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": -0.03261956526361431,
+        "angular_frequency_rad_per_month": 0.16695736314970008,
+        "natural_period_months": 37.63347233476521,
+        "eigenvalue_real_max": -0.03261956526361431,
+        "eigenvalue_real_min": -0.03261956526361431
+      }
+    },
+    {
+      "model": "M1",
+      "scheme": "forward",
+      "estimator": "mle",
+      "params": {
+        "R": -0.0783325351849568,
+        "F1": 0.01976050944854317,
+        "F2": 1.3636846025479579,
+        "epsilon": 0.01277158954485836
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.05802861290893681,
+          0.14347081685836963
+        ],
+        [
+          0.14347081685836963,
+          4.123078194408637
+        ]
+      ],
+      "covariance_dof": 533,
+      "likelihood_covariance": [
+        [
+          0.05759636998224082,
+          0.1424021329339125
+        ],
+        [
+          0.1424021329339125,
+          4.092366252550845
+        ]
+      ],
+      "log_likelihood": -1111.7568188467435,
+      "aic": 2237.513637693487,
+      "bic": 2267.515624355049,
+      "n_parameters": 7,
+      "n_observations": 537,
+      "converged": true,
+      "message": "Unconstrained iterative SUR converged after 1 iterations",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": -0.03261956526361458,
+        "angular_frequency_rad_per_month": 0.1669573631496999,
+        "natural_period_months": 37.63347233476525,
+        "eigenvalue_real_max": -0.03261956526361458,
+        "eigenvalue_real_min": -0.03261956526361458
+      }
+    },
+    {
+      "model": "M2",
+      "scheme": "forward",
+      "estimator": "ols",
+      "params": {
+        "R": -0.07575545848445416,
+        "F1": 0.020134593662557654,
+        "b": 0.005963017440519728,
+        "c": 0.025809648056193218,
+        "F2": 1.3636846025479563,
+        "epsilon": 0.012771589544858405
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "b",
+        "c",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.05743161126208966,
+          0.14452085908346193
+        ],
+        [
+          0.14452085908346193,
+          4.138607679133341
+        ]
+      ],
+      "covariance_dof": 531,
+      "likelihood_covariance": [
+        [
+          0.05678991728150766,
+          0.1429061008814121
+        ],
+        [
+          0.1429061008814121,
+          4.092366252550846
+        ]
+      ],
+      "log_likelihood": -1107.4295593934744,
+      "aic": 2232.859118786949,
+      "bic": 2271.4331016375286,
+      "n_parameters": 9,
+      "n_observations": 537,
+      "converged": true,
+      "message": "OLS completed without coefficient bounds",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": -0.030992117081429797,
+        "angular_frequency_rad_per_month": 0.16860063710091977,
+        "natural_period_months": 37.266675946299316,
+        "eigenvalue_real_max": -0.030992117081429797,
+        "eigenvalue_real_min": -0.030992117081429797
+      }
+    },
+    {
+      "model": "M2",
+      "scheme": "forward",
+      "estimator": "mle",
+      "params": {
+        "R": -0.08340384122796543,
+        "F1": 0.02011100743071927,
+        "b": 0.0026472851403436044,
+        "c": 0.02487487033276932,
+        "F2": 1.363684602547957,
+        "epsilon": 0.012771589544858391
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "b",
+        "c",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.05745728252611043,
+          0.1452522987325172
+        ],
+        [
+          0.1452522987325172,
+          4.13860767913334
+        ]
+      ],
+      "covariance_dof": 531,
+      "likelihood_covariance": [
+        [
+          0.05681530171576283,
+          0.14362936802042203
+        ],
+        [
+          0.14362936802042203,
+          4.092366252550845
+        ]
+      ],
+      "log_likelihood": -1107.2986114493292,
+      "aic": 2232.5972228986584,
+      "bic": 2271.171205749238,
+      "n_parameters": 9,
+      "n_observations": 537,
+      "converged": true,
+      "message": "Unconstrained iterative SUR converged after 6 iterations",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": -0.03504235507609765,
+        "angular_frequency_rad_per_month": 0.16836013189447893,
+        "natural_period_months": 37.319912003381084,
+        "eigenvalue_real_max": -0.03504235507609765,
+        "eigenvalue_real_min": -0.03504235507609765
+      }
+    },
+    {
+      "model": "M3",
+      "scheme": "forward",
+      "estimator": "ols",
+      "params": {
+        "R0": -0.07075261663379565,
+        "Rc": -0.058837341840285926,
+        "Rs": -0.10893417325657559,
+        "F1": 0.015712542472832637,
+        "F2": 1.3636846025479563,
+        "epsilon": 0.012771589544858405
+      },
+      "parameter_names": [
+        "R0",
+        "Rc",
+        "Rs",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.053705421288240976,
+          0.10878862067136018
+        ],
+        [
+          0.10878862067136018,
+          4.138607679133341
+        ]
+      ],
+      "covariance_dof": 531,
+      "likelihood_covariance": [
+        [
+          0.053105360715188,
+          0.10757310535659638
+        ],
+        [
+          0.10757310535659638,
+          4.092366252550846
+        ]
+      ],
+      "log_likelihood": -1099.4224160213853,
+      "aic": 2216.8448320427706,
+      "bic": 2255.4188148933504,
+      "n_parameters": 9,
+      "n_observations": 537,
+      "converged": true,
+      "message": "OLS completed without coefficient bounds",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": -0.03370542408362098,
+        "angular_frequency_rad_per_month": 0.1520484231036455,
+        "natural_period_months": 41.32358086276622,
+        "subharmonic_flip": false,
+        "eigenvalue_real_max": -0.03370542408362098,
+        "eigenvalue_real_min": -0.03370542408362098,
+        "floquet_multiplier_real_max": -0.167546979949527,
+        "floquet_multiplier_real_min": -0.167546979949527,
+        "floquet_max_multiplier": 0.6673336795270236,
+        "floquet_min_multiplier": 0.6673336795270236
+      }
+    },
+    {
+      "model": "M3",
+      "scheme": "forward",
+      "estimator": "mle",
+      "params": {
+        "R0": -0.07917382280903787,
+        "Rc": -0.026488140479555368,
+        "Rs": -0.09661497922494477,
+        "F1": 0.01652004179753815,
+        "F2": 1.3636846025479576,
+        "epsilon": 0.012771589544858372
+      },
+      "parameter_names": [
+        "R0",
+        "Rc",
+        "Rs",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.05410574194518908,
+          0.12233186358762148
+        ],
+        [
+          0.12233186358762148,
+          4.13860767913334
+        ]
+      ],
+      "covariance_dof": 531,
+      "likelihood_covariance": [
+        [
+          0.05350120851563389,
+          0.12096502712295532
+        ],
+        [
+          0.12096502712295532,
+          4.092366252550845
+        ]
+      ],
+      "log_likelihood": -1097.535875448304,
+      "aic": 2213.071750896608,
+      "bic": 2251.645733747188,
+      "n_parameters": 9,
+      "n_observations": 537,
+      "converged": true,
+      "message": "Unconstrained iterative SUR converged after 12 iterations",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": -0.03684396328489715,
+        "angular_frequency_rad_per_month": 0.15459121400232043,
+        "natural_period_months": 40.643870660626774,
+        "subharmonic_flip": false,
+        "eigenvalue_real_max": -0.03684396328489715,
+        "eigenvalue_real_min": -0.03684396328489715,
+        "floquet_multiplier_real_max": -0.18025794942697956,
+        "floquet_multiplier_real_min": -0.18025794942697956,
+        "floquet_max_multiplier": 0.6426676519146182,
+        "floquet_min_multiplier": 0.6426676519146182
+      }
+    },
+    {
+      "model": "M1",
+      "scheme": "centered",
+      "estimator": "ols",
+      "params": {
+        "R": -0.026808161362345425,
+        "F1": 0.01994729637407097,
+        "F2": 1.3403992471451691,
+        "epsilon": -0.03906499894443031
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.03124147518476244,
+          0.09720544305731531
+        ],
+        [
+          0.09720544305731531,
+          2.699795129323796
+        ]
+      ],
+      "covariance_dof": 532,
+      "likelihood_covariance": [
+        [
+          0.03100832984756272,
+          0.09648002930315623
+        ],
+        [
+          0.09648002930315623,
+          2.679647404478096
+        ]
+      ],
+      "log_likelihood": -822.5260715336855,
+      "aic": 1659.052143067371,
+      "bic": 1689.0410821948665,
+      "n_parameters": 7,
+      "n_observations": 536,
+      "converged": true,
+      "message": "OLS completed without coefficient bounds",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": 0.01862232227156973,
+        "angular_frequency_rad_per_month": 0.15786389440168008,
+        "natural_period_months": 39.80128154695211,
+        "eigenvalue_real_max": 0.01862232227156973,
+        "eigenvalue_real_min": 0.01862232227156973
+      }
+    },
+    {
+      "model": "M1",
+      "scheme": "centered",
+      "estimator": "mle",
+      "params": {
+        "R": -0.026808161362345463,
+        "F1": 0.019947296374070965,
+        "F2": 1.3403992471451698,
+        "epsilon": -0.039064998944430336
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.031241475184762446,
+          0.09720544305731532
+        ],
+        [
+          0.09720544305731532,
+          2.699795129323796
+        ]
+      ],
+      "covariance_dof": 532,
+      "likelihood_covariance": [
+        [
+          0.031008329847562726,
+          0.09648002930315625
+        ],
+        [
+          0.09648002930315625,
+          2.679647404478096
+        ]
+      ],
+      "log_likelihood": -822.5260715336856,
+      "aic": 1659.0521430673712,
+      "bic": 1689.0410821948667,
+      "n_parameters": 7,
+      "n_observations": 536,
+      "converged": true,
+      "message": "Unconstrained iterative SUR converged after 1 iterations",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": 0.018622322271570093,
+        "angular_frequency_rad_per_month": 0.157863894401681,
+        "natural_period_months": 39.801281546951884,
+        "eigenvalue_real_max": 0.018622322271570093,
+        "eigenvalue_real_min": 0.018622322271570093
+      }
+    },
+    {
+      "model": "M2",
+      "scheme": "centered",
+      "estimator": "ols",
+      "params": {
+        "R": -0.029326015703813844,
+        "F1": 0.02018714863967972,
+        "b": 0.0021821638504460235,
+        "c": 0.016915920143049788,
+        "F2": 1.3403992471451691,
+        "epsilon": -0.03906499894443031
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "b",
+        "c",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.030964981362744066,
+          0.09790543510011425
+        ],
+        [
+          0.09790543510011425,
+          2.7099830354721877
+        ]
+      ],
+      "covariance_dof": 530,
+      "likelihood_covariance": [
+        [
+          0.030618358437041707,
+          0.09680947873705327
+        ],
+        [
+          0.09680947873705327,
+          2.679647404478096
+        ]
+      ],
+      "log_likelihood": -818.4685360487368,
+      "aic": 1654.9370720974737,
+      "bic": 1693.4942795471109,
+      "n_parameters": 9,
+      "n_observations": 536,
+      "converged": true,
+      "message": "OLS completed without coefficient bounds",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": 0.01751568722433687,
+        "angular_frequency_rad_per_month": 0.15877465173877275,
+        "natural_period_months": 39.572974894740284,
+        "eigenvalue_real_max": 0.01751568722433687,
+        "eigenvalue_real_min": 0.01751568722433687
+      }
+    },
+    {
+      "model": "M2",
+      "scheme": "centered",
+      "estimator": "mle",
+      "params": {
+        "R": -0.0366706899925782,
+        "F1": 0.020155726556126363,
+        "b": -0.001114511198522882,
+        "c": 0.015425754149648438,
+        "F2": 1.3403992471451698,
+        "epsilon": -0.03906499894443034
+      },
+      "parameter_names": [
+        "R",
+        "F1",
+        "b",
+        "c",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.030987958130200374,
+          0.09853734425584455
+        ],
+        [
+          0.09853734425584455,
+          2.709983035472187
+        ]
+      ],
+      "covariance_dof": 530,
+      "likelihood_covariance": [
+        [
+          0.030641078001877237,
+          0.09743431428283138
+        ],
+        [
+          0.09743431428283138,
+          2.6796474044780956
+        ]
+      ],
+      "log_likelihood": -818.2453751131586,
+      "aic": 1654.4907502263172,
+      "bic": 1693.0479576759544,
+      "n_parameters": 9,
+      "n_observations": 536,
+      "converged": true,
+      "message": "Unconstrained iterative SUR converged after 6 iterations",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": 0.013797120949578762,
+        "angular_frequency_rad_per_month": 0.15841619714072003,
+        "natural_period_months": 39.662518231000554,
+        "eigenvalue_real_max": 0.013797120949578762,
+        "eigenvalue_real_min": 0.013797120949578762
+      }
+    },
+    {
+      "model": "M3",
+      "scheme": "centered",
+      "estimator": "ols",
+      "params": {
+        "R0": -0.02109314138054814,
+        "Rc": -0.0717030091305875,
+        "Rs": -0.08005351311289075,
+        "F1": 0.016422637194570266,
+        "F2": 1.3403992471451691,
+        "epsilon": -0.03906499894443031
+      },
+      "parameter_names": [
+        "R0",
+        "Rc",
+        "Rs",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.027949716586293406,
+          0.0661759512660716
+        ],
+        [
+          0.0661759512660716,
+          2.7099830354721877
+        ]
+      ],
+      "covariance_dof": 530,
+      "likelihood_covariance": [
+        [
+          0.027636846624506536,
+          0.06543517569219767
+        ],
+        [
+          0.06543517569219767,
+          2.679647404478096
+        ]
+      ],
+      "log_likelihood": -807.5585316264572,
+      "aic": 1633.1170632529145,
+      "bic": 1671.6742707025517,
+      "n_parameters": 9,
+      "n_observations": 536,
+      "converged": true,
+      "message": "OLS completed without coefficient bounds",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": 0.017756944487993077,
+        "angular_frequency_rad_per_month": 0.14513928122963804,
+        "natural_period_months": 43.290729111703314,
+        "subharmonic_flip": false,
+        "eigenvalue_real_max": 0.017756944487993077,
+        "eigenvalue_real_min": 0.017756944487993077,
+        "floquet_multiplier_real_max": -0.21042825930071637,
+        "floquet_multiplier_real_min": -0.21042825930071637,
+        "floquet_max_multiplier": 1.237487771574489,
+        "floquet_min_multiplier": 1.237487771574489
+      }
+    },
+    {
+      "model": "M3",
+      "scheme": "centered",
+      "estimator": "mle",
+      "params": {
+        "R0": -0.02732479760207066,
+        "Rc": -0.04205657261405602,
+        "Rs": -0.07075326441143628,
+        "F1": 0.017277772796589777,
+        "F2": 1.34039924714517,
+        "epsilon": -0.039064998944430336
+      },
+      "parameter_names": [
+        "R0",
+        "Rc",
+        "Rs",
+        "F1",
+        "F2",
+        "epsilon"
+      ],
+      "covariance": [
+        [
+          0.028264816346889,
+          0.07723238793163656
+        ],
+        [
+          0.07723238793163656,
+          2.7099830354721877
+        ]
+      ],
+      "covariance_dof": 530,
+      "likelihood_covariance": [
+        [
+          0.027948419148976063,
+          0.07636784627568541
+        ],
+        [
+          0.07636784627568541,
+          2.679647404478096
+        ]
+      ],
+      "log_likelihood": -804.7966384200363,
+      "aic": 1627.5932768400726,
+      "bic": 1666.1504842897098,
+      "n_parameters": 9,
+      "n_observations": 536,
+      "converged": true,
+      "message": "Unconstrained iterative SUR converged after 14 iterations",
+      "eigen_diagnostics": {
+        "growth_rate_per_month": 0.01577843536558483,
+        "angular_frequency_rad_per_month": 0.14790033539687425,
+        "natural_period_months": 42.4825629388828,
+        "subharmonic_flip": false,
+        "eigenvalue_real_max": 0.01577843536558483,
+        "eigenvalue_real_min": 0.01577843536558483,
+        "floquet_multiplier_real_max": -0.24482723060975148,
+        "floquet_multiplier_real_min": -0.24482723060975148,
+        "floquet_max_multiplier": 1.2084532358529751,
+        "floquet_min_multiplier": 1.2084532358529751
+      }
+    }
+  ]
+}

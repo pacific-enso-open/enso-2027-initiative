@@ -1,0 +1,217 @@
+{
+  "coverage": {
+    "start": "1982-01-01",
+    "end": "2026-10-01",
+    "months": 538,
+    "missing_primary_months": 0
+  },
+  "statistics": {
+    "nino34_raw_C": {
+      "n": 538,
+      "missing": 0,
+      "mean": 27.06438661710037,
+      "std": 0.9758701866532201,
+      "skewness": 0.011652691940368845,
+      "excess_kurtosis": -0.4215104142895312,
+      "lag1_autocorrelation": 0.9169376832246621
+    },
+    "nino34_published_anomaly_C": {
+      "n": 538,
+      "missing": 0,
+      "mean": -0.030408921933085507,
+      "std": 0.8669303173357024,
+      "skewness": 0.5800152091429914,
+      "excess_kurtosis": 0.5828511694343761,
+      "lag1_autocorrelation": 0.9470746982435019
+    },
+    "d20_raw_m": {
+      "n": 538,
+      "missing": 0,
+      "mean": 124.592993239532,
+      "std": 7.899832867559678,
+      "skewness": -0.6814243716491626,
+      "excess_kurtosis": 0.6661501243895045,
+      "lag1_autocorrelation": 0.9300297260668722
+    },
+    "d20_full_period_anomaly_m": {
+      "n": 538,
+      "missing": 0,
+      "mean": 4.2262764952273615e-16,
+      "std": 7.277776922569723,
+      "skewness": -0.6662622284408808,
+      "excess_kurtosis": 0.8403510521653961,
+      "lag1_autocorrelation": 0.9477904570696623
+    },
+    "wwv_raw_1e14m3": {
+      "n": 538,
+      "missing": 0,
+      "mean": 24.696084553903344,
+      "std": 1.5145252172766048,
+      "skewness": -0.70228833612417,
+      "excess_kurtosis": 0.6121616097799927,
+      "lag1_autocorrelation": 0.9307003658491012
+    },
+    "wwv_published_anomaly_1e14m3": {
+      "n": 538,
+      "missing": 0,
+      "mean": 0.14257531290306696,
+      "std": 1.404159415294267,
+      "skewness": -0.6639916482595822,
+      "excess_kurtosis": 0.7542496545698159,
+      "lag1_autocorrelation": 0.948358718387859
+    }
+  },
+  "cpc_ersst_validation": {
+    "n": 538,
+    "correlation": 0.9885179326263901,
+    "bias_C": 0.01628622165564398,
+    "rmse_C": 0.14732753747102473,
+    "max_abs_C": 0.4605609152743808
+  },
+  "wwv_baseline_validation": {
+    "n": 562,
+    "bias_1e14m3": 2.0983063398676042e-07,
+    "rmse_1e14m3": 3.0551570151900433e-06,
+    "max_abs_1e14m3": 7.0666666681651336e-06
+  },
+  "lag_peak_months": {
+    "d20": -5.0,
+    "wwv": -5.0
+  },
+  "lag_peak_correlation": {
+    "d20": 0.5596408509478128,
+    "wwv": 0.5325944816951045
+  },
+  "lag_drain_peak": {
+    "d20": {
+      "lag_months": 8,
+      "correlation": -0.5860804519441309
+    },
+    "wwv": {
+      "lag_months": 8,
+      "correlation": -0.6009886518288671
+    }
+  },
+  "lag_recharge_peak": {
+    "d20": {
+      "lag_months": -5,
+      "correlation": 0.5596408509478128
+    },
+    "wwv": {
+      "lag_months": -5,
+      "correlation": 0.5325944816951045
+    }
+  },
+  "d20_valid_fraction": {
+    "min": 0.969375,
+    "median": 0.969375,
+    "max": 0.969375
+  },
+  "surfacing_fraction": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.06232538147431765
+  },
+  "deep_truncation_fraction": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0
+  },
+  "interpolated_fraction": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0012894906511927789
+  },
+  "trailing_missing_fraction": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0008596604341285192
+  },
+  "ocean_valid_fraction": {
+    "min": 0.969375,
+    "median": 0.969375,
+    "max": 0.969375
+  },
+  "metadata": {
+    "data_dir": "external/qoder_step1_data",
+    "cpc_sha256": "c7993d1e051d182d1f55f7f937e5b74b3bbd20e08da5cbfc74bc5351a050a6c0",
+    "wwv_sha256": "f24d9e2af02475a25ead49bbd70a20bf3bee1f3434a9ea7f42d583dc0cb9e3c2",
+    "godas_files": 47,
+    "godas_sha256": {
+      "subsurface/godas_pottmp_1980_eqpac_0_350m.nc": "86eb3817f90dce6c50aa69e7a21152d90b3aa0902bd17809f12669df8a2b8e6f",
+      "subsurface/godas_pottmp_1981_eqpac_0_350m.nc": "afd5c4a567a4d91631dbb998390b45ac9f5259a38faa65607d254dc8f02cf0fa",
+      "subsurface/godas_pottmp_1982_eqpac_0_350m.nc": "d1c1c3699880961453588c373a95180b093d99c967683dc77ca733123ea46045",
+      "subsurface/godas_pottmp_1983_eqpac_0_350m.nc": "ff5d167c2959040a9c5f137732198e7f66ea477f9da511114aebfca4da3bdf1e",
+      "subsurface/godas_pottmp_1984_eqpac_0_350m.nc": "9cff0e8813226c7db82d5f6371152f10cdf721d66d1b9c483aefbf8fa1d293c0",
+      "subsurface/godas_pottmp_1985_eqpac_0_350m.nc": "3a72d19f95bd0fc3916e40549ace6f0f7c8238c678f01bf1e5e78a09dd1046df",
+      "subsurface/godas_pottmp_1986_eqpac_0_350m.nc": "925d72613cb0d6057639ea47efad90250fe87c5382c7334984c102bcd32a85c2",
+      "subsurface/godas_pottmp_1987_eqpac_0_350m.nc": "d79b335508b1f4d91dc3115d52226b61c833b2e2566acab9414b862829af60cc",
+      "subsurface/godas_pottmp_1988_eqpac_0_350m.nc": "c95c497d5e1a6efafb27750b574a8eaaf6e3df0d583e53edb9eafa800126a9f1",
+      "subsurface/godas_pottmp_1989_eqpac_0_350m.nc": "75d374474e2fa37ca3d7fc97c4b4879a23923e96aad47f97c4760dbdfc2d517f",
+      "subsurface/godas_pottmp_1990_eqpac_0_350m.nc": "4c4361077566ae15dfc36ef0db6c14960f4b669f08e39307e2ef0be3160da88f",
+      "subsurface/godas_pottmp_1991_eqpac_0_350m.nc": "bd552ceccb37b62d3bf8e4f1772db6ac7b2e8e61b74b9e8fba545923f1aed542",
+      "subsurface/godas_pottmp_1992_eqpac_0_350m.nc": "c24b654c7ff6f84e64da92fa29854397d6f1ea2e6400028d2ae6fe41d0b91019",
+      "subsurface/godas_pottmp_1993_eqpac_0_350m.nc": "4617954b2e08212675a14fd9ac38897b7e5211f6ed37c28723f2d9be65aeb425",
+      "subsurface/godas_pottmp_1994_eqpac_0_350m.nc": "2ebeaeba08e344d6a8e6f438e02461672c59e94de43795d5db3e621262fc9b97",
+      "subsurface/godas_pottmp_1995_eqpac_0_350m.nc": "3eb8fdf99e5a6fa423edf76388a95b4e89b29bbe5ae32f18c4c8315c8f3ae9b5",
+      "subsurface/godas_pottmp_1996_eqpac_0_350m.nc": "431ffa6d61d7f998cf6d2f2f78cddfe199c2d7360aff79a3b2d3fb39f7f18e7f",
+      "subsurface/godas_pottmp_1997_eqpac_0_350m.nc": "9dedbc70cd9a655a85f6380a167ec6cb1aeff797fe2d69498f5942fe930429d6",
+      "subsurface/godas_pottmp_1998_eqpac_0_350m.nc": "3e9460b6565152195eeb90f582ecc2003e1c12887e0e30e7e7decad71f32ed2f",
+      "subsurface/godas_pottmp_1999_eqpac_0_350m.nc": "0e4ea618d855dd1865ddb7c36d67dfd15900f6e8c80849b1ad90e80fccb0a081",
+      "subsurface/godas_pottmp_2000_eqpac_0_350m.nc": "6901fe3eb4678a4b902de50a69c388f9caa81e91953c12cf59390bcb2fcb4007",
+      "subsurface/godas_pottmp_2001_eqpac_0_350m.nc": "2f51788be2c175e2982ad25fddbbd39e37286d7da3dc0ff4e8e76cf175f82382",
+      "subsurface/godas_pottmp_2002_eqpac_0_350m.nc": "39e13ed0aed8fb560831db2bf8ceb3a35180b1c98e5a93ab950dca65f14653be",
+      "subsurface/godas_pottmp_2003_eqpac_0_350m.nc": "a045bfa884bfb21ab56268e2db7e5adb0904784c88fb842feb4056e3864cf5e8",
+      "subsurface/godas_pottmp_2004_eqpac_0_350m.nc": "27c92ca763e946598e0c8c612b457665a7b2b84bca327c1de813c63d294af6c2",
+      "subsurface/godas_pottmp_2005_eqpac_0_350m.nc": "fbe7bc538f7395b1f0d8bc7864f6aef4cbabcb78c4cba5b1b976484ec15e6c50",
+      "subsurface/godas_pottmp_2006_eqpac_0_350m.nc": "06ee859512223e2e630b2cbafb25b3614cb782cd79cff4964a105c4ca6d1c026",
+      "subsurface/godas_pottmp_2007_eqpac_0_350m.nc": "a23eff038876a772070e3e2fe208687506bd0ca00c6fbbf0a379d96801c70f82",
+      "subsurface/godas_pottmp_2008_eqpac_0_350m.nc": "4ffb94193bf573a4037aea116962c14fa58dccc80674e7ecb8e50cbd8646d1fb",
+      "subsurface/godas_pottmp_2009_eqpac_0_350m.nc": "abb04cdaccb9d7ad1ad63423d2cebca8725c34e0225225ae3e54052410c3b86f",
+      "subsurface/godas_pottmp_2010_eqpac_0_350m.nc": "2e6ba7f6c55dc7529e23697c7df58232f43c5c09f7191358c7f1b690fcbc748d",
+      "subsurface/godas_pottmp_2011_eqpac_0_350m.nc": "00bfd3357c838a1c299a4f4f684f4a8fb3a57314c224d7ef7af55ae9af5b6382",
+      "subsurface/godas_pottmp_2012_eqpac_0_350m.nc": "33406287649b4ee176d664a92a4f33535f2045c2e06347552b6d2a61c34513f9",
+      "subsurface/godas_pottmp_2013_eqpac_0_350m.nc": "6d40ce4d8b019d4e80bb278f1504d7fbb01fd73b3792d6efd0d9a5b3edf85133",
+      "subsurface/godas_pottmp_2014_eqpac_0_350m.nc": "6f8b2e34491fde25084e0aa4086cec355a1192fc94d75e2006909cfef37b3251",
+      "subsurface/godas_pottmp_2015_eqpac_0_350m.nc": "7151046e34608eb5ecb3d29f0a062d962f5d205755d647994ad9602967210068",
+      "subsurface/godas_pottmp_2016_eqpac_0_350m.nc": "1ef2a7f0d96f40e3803e4d148164e9abf44bdbee1869091fa0184a37c01123a2",
+      "subsurface/godas_pottmp_2017_eqpac_0_350m.nc": "42815a0e84e8a839c440fb3034231e4ed4886d15f2190e05de35b4bca965516d",
+      "subsurface/godas_pottmp_2018_eqpac_0_350m.nc": "48cb93a626455d53185f6690e77d41e3bf9905afacd3de173a9890f18ea7cab6",
+      "subsurface/godas_pottmp_2019_eqpac_0_350m.nc": "0fca91df7d135d8cbedc41414097df67eea789df20a241d68886f962cf001160",
+      "subsurface/godas_pottmp_2020_eqpac_0_350m.nc": "01726311ad56f58dfbd746119059b792e0e14fe3b58c7e2b78cfbefe317dffdf",
+      "subsurface/godas_pottmp_2021_eqpac_0_350m.nc": "7c0e71e8106cbf482c0b119c67a7226adf8585fea1dbd64a15dc1f710a5709b8",
+      "subsurface/godas_pottmp_2022_eqpac_0_350m.nc": "f8e4209353aeeb93ac8fb564aa8832794f89215a606c607bc8b1d0d254c96dc8",
+      "subsurface/godas_pottmp_2023_eqpac_0_350m.nc": "1ccf80b6007d726e1fc0f241c770c9ffaaa45c27f16a8330029c162e2cbd16a2",
+      "subsurface/godas_pottmp_2024_eqpac_0_350m.nc": "53a65f7d4e6a7d6562aad47509d7915b94d9b111fec435e5a5c4da96354964e2",
+      "subsurface/godas_pottmp_2025_eqpac_0_350m.nc": "aa329ded888adc7b2f3c21f7cc20b1143ee98deb99ef595d3c22543cbc14f987",
+      "subsurface/godas_pottmp_2026_eqpac_0_350m.nc": "9f401a1e5a55e11f1c75db4f76c97dd99332db8825ad73a1b347356f2e420085"
+    },
+    "d20_domain": {
+      "definition": "20C potential-temperature depth",
+      "source_variable": "pottmp",
+      "source_units": "K",
+      "depth_units": "m",
+      "lat_min": -5.0,
+      "lat_max": 5.0,
+      "lon_min": 120.0,
+      "lon_max": 280.0,
+      "lon_bounds": "closed",
+      "spatial_mean": "full equatorial Pacific basin (120E-280E)",
+      "isotherm_c": 20.0,
+      "ocean_definition": "finite surface temperature; all-NaN columns are land"
+    },
+    "d20_fraction_denominators": {
+      "surfacing_fraction": "ocean columns",
+      "deep_truncation_fraction": "ocean columns",
+      "interpolated_fraction": "ocean columns",
+      "trailing_missing_fraction": "ocean columns",
+      "ocean_valid_fraction": "all selected grid columns",
+      "d20_valid_fraction": "all selected grid columns"
+    },
+    "units": {
+      "nino34_C": "degree_C",
+      "d20_m": "m",
+      "wwv_1e14m3": "1e14 m3"
+    }
+  }
+}

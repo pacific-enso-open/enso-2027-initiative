@@ -1,0 +1,120 @@
+PHASE4_DIAGNOSTICS
+M1_FORWARD_T_RESIDUAL
+model                                        M1
+scheme                                  forward
+estimator                                   ols
+variable                                      T
+n                                           537
+mean                                   0.005778
+std                                    0.240147
+skewness                              -0.115109
+excess_kurtosis                        0.935068
+shapiro_W                              0.992632
+shapiro_p                              0.009534
+jarque_bera_stat                      19.921668
+jarque_bera_p                          0.000047
+ljung_box_applicable                       True
+ljung_box_model_df                            0
+ljung_box_lag12_stat                  42.619798
+ljung_box_lag12_p                      0.000026
+ljung_box_lag24_stat                  64.992637
+ljung_box_lag24_p                      0.000012
+ljung_box_ar1_reference_applicable         True
+ljung_box_ar1_reference_model_df              1
+ljung_box_ar1_reference_lag12_stat    42.619798
+ljung_box_ar1_reference_lag12_p        0.000013
+ljung_box_ar1_reference_lag24_stat    64.992637
+ljung_box_ar1_reference_lag24_p        0.000007
+WIND_BURST
+     regime overlap_start overlap_end wind_coverage_start wind_coverage_end  wind_climatology_tau_x_mean_N_m2   n  wind_anomaly_mean_N_m2  residual_mean_C_per_month  residual_std_C_per_month  residual_abs_mean_C_per_month  residual_excess_kurtosis  wind_residual_correlation  wind_residual_correlation_ci95_lower  wind_residual_correlation_ci95_upper  wind_residual_p_value              wind_residual_p_method  wind_residual_bootstrap_n
+    non_wwb    1982-01-01  2026-02-01          1950-01-01        2026-02-01                         -0.032494 448               -0.004084                  -0.014183                  0.236441                       0.183237                  1.267120                        NaN                                   NaN                                   NaN                    NaN non-circular moving-block bootstrap                          0
+        wwb    1982-01-01  2026-02-01          1950-01-01        2026-02-01                         -0.032494  82                0.017621                   0.090848                  0.237099                       0.204737                 -0.091884                        NaN                                   NaN                                   NaN                    NaN non-circular moving-block bootstrap                          0
+correlation    1982-01-01  2026-02-01          1950-01-01        2026-02-01                         -0.032494 530               -0.000726                        NaN                       NaN                            NaN                       NaN                    0.23011                              0.138278                              0.327179                  0.001 non-circular moving-block bootstrap                       2000
+EVENT_SUMMARY
+  event      start        end plot_origin peak_month  peak_nino34_anomaly_C  peak_abs_nino34_anomaly_C  peak_nino3_anomaly_C  peak_nino4_anomaly_C character
+1997_98 1997-01-01 1998-12-01  1997-01-01 1997-11-01                   2.11                       2.11                  3.04                  0.61        EP
+2015_16 2015-01-01 2016-12-01  2015-01-01 2015-11-01                   2.72                       2.72                  2.70                  1.55        EP
+2020_23 2020-01-01 2023-03-01  2020-02-01 2020-11-01                  -1.23                       1.23                 -1.03                 -0.70    LaNina
+2023_24 2023-04-01 2024-12-01  2023-02-01 2023-12-01                   1.99                       1.99                  2.06                  1.39        EP
+2025_26 2025-01-01 2026-10-01  2025-11-01 2026-10-01                   3.25                       3.25                  4.16                  1.20        EP
+CP_EP_LEAD_12
+      model observation_mode  lead  regime   n       acc   rmse_C
+        AR1             none    12      CP  32 -0.351574 0.988914
+        AR1             none    12      EP  50  0.210905 1.720476
+        AR1             none    12  LaNina 112 -0.267992 1.167891
+        AR1             none    12 neutral 152  0.075810 0.497403
+Climatology             none    12      CP  32       NaN 0.911821
+Climatology             none    12      EP  50       NaN 1.627493
+Climatology             none    12  LaNina 112       NaN 0.920504
+Climatology             none    12 neutral 152       NaN 0.302600
+         M1            joint    12      CP  32 -0.120559 0.720138
+         M1            joint    12      EP  50 -0.243271 1.410382
+         M1            joint    12  LaNina 112  0.369387 0.958893
+         M1            joint    12 neutral 152  0.078133 0.566172
+         M1              sst    12      CP  32  0.320768 0.819739
+         M1              sst    12      EP  50 -0.213998 1.549444
+         M1              sst    12  LaNina 112  0.235374 0.955684
+         M1              sst    12 neutral 152  0.010898 0.589447
+         M2            joint    12      CP  32 -0.100420 0.678872
+         M2            joint    12      EP  50 -0.228026 1.370345
+         M2            joint    12  LaNina 112  0.392590 0.997246
+         M2            joint    12 neutral 152  0.088742 0.557829
+         M2              sst    12      CP  32  0.251516 0.789230
+         M2              sst    12      EP  50 -0.205483 1.531834
+         M2              sst    12  LaNina 112  0.238782 0.968869
+         M2              sst    12 neutral 152  0.029031 0.584183
+         M3            joint    12      CP  32 -0.324009 0.748792
+         M3            joint    12      EP  50 -0.097240 1.379540
+         M3            joint    12  LaNina 112  0.426896 0.911438
+         M3            joint    12 neutral 152  0.123781 0.455869
+         M3              sst    12      CP  32  0.333485 0.874152
+         M3              sst    12      EP  50 -0.016264 1.548945
+         M3              sst    12  LaNina 112  0.263331 0.902168
+         M3              sst    12 neutral 152  0.048771 0.495739
+Persistence             none    12      CP  32 -0.335575 1.097251
+Persistence             none    12      EP  50  0.211785 1.814493
+Persistence             none    12  LaNina 112 -0.258141 1.462148
+Persistence             none    12 neutral 152  0.073261 0.791017
+SPB_WORST_START_MONTHS
+      model observation_mode  start_month  mean_acc  mean_rmse_C   n  acc_rank
+        AR1             none            3 -0.044120     1.093980 295       1.0
+         M1            joint            3  0.463621     0.853521 295       1.0
+         M1              sst            3  0.227369     0.947146 295       1.0
+         M2            joint            1  0.437172     0.826124 297       1.0
+         M2              sst            1  0.229295     0.934172 297       1.0
+         M3            joint           12  0.492485     0.702271 288       1.0
+         M3              sst            3  0.247637     0.927919 295       1.0
+Persistence             none            3 -0.037012     1.205225 295       1.0
+PAIRED_BLOCK_BOOTSTRAP_LEAD_12
+candidate_model candidate_observation_mode    baseline baseline_observation_mode  lead       metric   n  candidate_rmse_C  baseline_rmse_C     delta  ci95_lower  ci95_upper  p_value  sign_probability
+             M3                      joint          M3                       sst    12 delta_rmse_C 346          0.828899         0.888147 -0.059249   -0.117547    0.006135 0.075962            0.9625
+             M3                      joint          M3                       sst    12 delta_crps_C 346               NaN              NaN -0.030408   -0.069683    0.011398 0.160920            0.9200
+             M3                      joint         AR1                      none    12 delta_rmse_C 346          0.828899         1.033635 -0.204736   -0.365448   -0.028614 0.023988            0.9885
+             M3                      joint         AR1                      none    12 delta_crps_C 346               NaN              NaN -0.306105   -0.434594   -0.158838 0.001999            0.9995
+             M3                      joint Persistence                      none    12 delta_rmse_C 346          0.828899         1.246609 -0.417710   -0.628420   -0.175191 0.001999            0.9995
+             M3                      joint Persistence                      none    12 delta_crps_C 346               NaN              NaN -0.484769   -0.649167   -0.302882 0.001000            1.0000
+CALIBRATION_JOINT_SELECTED_LEADS
+model observation_mode  lead   n  coverage_90  spread_skill_ratio  spread_skill_correlation  interval_width_90
+   M1            joint     1 357     0.876751            0.966982                 -0.117563           0.781041
+   M1            joint     3 355     0.819718            0.821821                  0.003952           1.300399
+   M1            joint     6 352     0.752841            0.715746                 -0.077271           1.721774
+   M1            joint     9 349     0.776504            0.723262                 -0.011441           2.002007
+   M1            joint    12 346     0.806358            0.773044                 -0.042549           2.207882
+   M2            joint     1 357     0.882353            0.969119                 -0.041291           0.780665
+   M2            joint     3 355     0.805634            0.828828                 -0.033708           1.303136
+   M2            joint     6 352     0.761364            0.721965                  0.109029           1.737225
+   M2            joint     9 349     0.782235            0.735015                  0.014526           2.046033
+   M2            joint    12 346     0.797688            0.786918                 -0.021620           2.239265
+   M3            joint     1 357     0.879552            0.976868                  0.038206           0.751529
+   M3            joint     3 355     0.828169            0.883247                  0.090652           1.248863
+   M3            joint     6 352     0.784091            0.763666                  0.278586           1.671910
+   M3            joint     9 349     0.796562            0.742424                  0.323892           1.929247
+   M3            joint    12 346     0.826590            0.799361                  0.269979           2.113760
+FIGURES
+figures/fig1_lag_quadrature.png
+figures/fig2_skill_by_lead.png
+figures/fig3_spb_heatmap.png
+figures/fig4_event_cases_residuals.png
+ARTIFACTS
+tables/paired_block_bootstrap.csv
+tables/calibration_audit.csv

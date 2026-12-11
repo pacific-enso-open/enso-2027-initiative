@@ -1,0 +1,61 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+rootdir: .
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1
+collecting ... collected 50 items
+
+tests/test_assimilation.py::test_kalman_filter_modes_are_finite_and_covariance_is_stable PASSED [  2%]
+tests/test_assimilation.py::test_exact_kf_and_large_ensemble_enkf_converge_for_linear_models PASSED [  4%]
+tests/test_assimilation.py::test_joseph_update_preserves_positive_definite_covariance PASSED [  6%]
+tests/test_assimilation.py::test_sst_mode_is_invariant_to_depth_state_perturbation PASSED [  8%]
+tests/test_assimilation.py::test_m2_enkf_sst_prior_remains_finite_on_early_real_window PASSED [ 10%]
+tests/test_assimilation.py::test_m3_monthly_transitions_are_periodic PASSED [ 12%]
+tests/test_assimilation.py::test_open_loop_forecast_ignores_analysis_covariance_inflation PASSED [ 14%]
+tests/test_diagnostics.py::test_cp_ep_regimes_partition_real_lead12_targets PASSED [ 16%]
+tests/test_diagnostics.py::test_event_classification_respects_cold_and_warm_polarity PASSED [ 18%]
+tests/test_diagnostics.py::test_event_peak_uses_largest_absolute_anomaly PASSED [ 20%]
+tests/test_diagnostics.py::test_wind_uflx_sign_and_separate_correlation_fields PASSED [ 22%]
+tests/test_diagnostics.py::test_ljung_box_model_df_and_centered_inapplicability PASSED [ 24%]
+tests/test_diagnostics.py::test_dual_axis_zero_alignment_only_expands_limits PASSED [ 26%]
+tests/test_diagnostics.py::test_plotting_smoke_creates_png_and_pdf PASSED [ 28%]
+tests/test_io.py::test_real_observations_are_monthly_and_complete PASSED [ 30%]
+tests/test_io.py::test_audit_units_and_d20_domain PASSED                 [ 32%]
+tests/test_io.py::test_d20_physical_range PASSED                         [ 34%]
+tests/test_io.py::test_d20_surfacing_land_deep_truncation_and_interpolation PASSED [ 36%]
+tests/test_io.py::test_d20_exact_isotherm_and_trailing_missing_boundaries PASSED [ 38%]
+tests/test_io.py::test_d20_rejects_non_increasing_levels PASSED          [ 40%]
+tests/test_io.py::test_ersst_descending_latitude_axis_is_area_weighted PASSED [ 42%]
+tests/test_io.py::test_config_data_dir_default_and_override PASSED       [ 44%]
+tests/test_io.py::test_portable_path_never_emits_parent_traversal PASSED [ 46%]
+tests/test_metrics.py::test_skill_table_matches_real_forecast_recomputation PASSED [ 48%]
+tests/test_metrics.py::test_degenerate_ensemble_crps_equals_absolute_error_on_real_baseline PASSED [ 50%]
+tests/test_metrics.py::test_fair_crps_converges_to_analytic_gaussian_crps PASSED [ 52%]
+tests/test_metrics.py::test_fair_crps_pair_term_uses_n_over_n_minus_one_scaling PASSED [ 54%]
+tests/test_metrics.py::test_metrics_use_paired_finite_masks PASSED       [ 56%]
+tests/test_metrics.py::test_wmo_noncentered_acc_is_distinct_from_pearson PASSED [ 58%]
+tests/test_metrics.py::test_paired_block_bootstrap_detects_negative_delta PASSED [ 60%]
+tests/test_metrics.py::test_calibration_audit_reports_spread_and_coverage PASSED [ 62%]
+tests/test_metrics.py::test_spread_skill_uses_rms_spread_and_deterministic_baselines_are_nan PASSED [ 64%]
+tests/test_models.py::test_forward_finite_difference_matches_real_monthly_values PASSED [ 66%]
+tests/test_models.py::test_centered_finite_difference_matches_real_monthly_values PASSED [ 68%]
+tests/test_models.py::test_fitted_covariances_are_positive_definite PASSED [ 70%]
+tests/test_models.py::test_continuous_ode_parameter_recovery_through_euler_transition PASSED [ 72%]
+tests/test_models.py::test_m1_ols_and_unconstrained_mle_are_equivalent PASSED [ 74%]
+tests/test_models.py::test_m2_transition_uses_r_not_r0 PASSED            [ 76%]
+tests/test_models.py::test_m3_forward_design_uses_interval_midpoint_phase PASSED [ 78%]
+tests/test_models.py::test_propagate_ensemble_accumulates_noise_every_month PASSED [ 80%]
+tests/test_models.py::test_gaussian_loglik_includes_normalization_constant PASSED [ 82%]
+tests/test_models.py::test_m1_transition_is_finite_on_real_fit PASSED    [ 84%]
+tests/test_models.py::test_m3_floquet_diagnostics_use_continuous_exponents PASSED [ 86%]
+tests/test_models.py::test_m3_negative_real_dominant_multiplier_marks_subharmonic_flip PASSED [ 88%]
+tests/test_models.py::test_vectorized_ensemble_step_matches_deterministic_real_states PASSED [ 90%]
+tests/test_zero_leakage.py::test_future_values_do_not_change_past_climatology PASSED [ 92%]
+tests/test_zero_leakage.py::test_model_fit_never_uses_post_origin_tendency PASSED [ 94%]
+tests/test_zero_leakage.py::test_future_target_perturbations_do_not_change_forecasts PASSED [ 96%]
+tests/test_zero_leakage.py::test_tuning_evaluates_exactly_36_multi_step_origins PASSED [ 98%]
+tests/test_zero_leakage.py::test_stage_seed_sequences_do_not_collide PASSED [100%]
+
+============================= 50 passed in 28.78s =============================

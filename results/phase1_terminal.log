@@ -1,0 +1,24 @@
+PHASE1_AUDIT
+data_dir=external/qoder_step1_data
+coverage=1982-01-01..2026-10-01 months=538
+missing_primary_months=0
+d20_valid_fraction_min=0.96937500
+d20_valid_fraction_median=0.96937500
+ocean_valid_fraction_min=0.96937500
+ocean_valid_fraction_median=0.96937500
+surfacing_fraction_median=0.00000000
+deep_truncation_fraction_median=0.00000000
+interpolated_fraction_median=0.00000000
+trailing_missing_fraction_median=0.00000000
+cpc_ersst_r=0.98851793
+cpc_ersst_rmse_C=0.14732754
+wwv_baseline_rmse_1e14m3=3.055157015e-06
+d20_drain_peak_lag_months=8
+d20_drain_peak_correlation=-0.58608045
+d20_recharge_peak_lag_months=-5
+d20_recharge_peak_correlation=0.55964085
+wwv_drain_peak_lag_months=8
+wwv_drain_peak_correlation=-0.60098865
+wwv_recharge_peak_lag_months=-5
+wwv_recharge_peak_correlation=0.53259448
+wrote=results/audit_report.md

@@ -1,0 +1,79 @@
+data_dir: data/raw
+output_dir: results
+
+paths:
+  cpc_sst: wind_indices/cpc_sstoi_indices.txt
+  wwv: wind_indices/wwv.dat
+  ersst: sst/ersst_v5_sst_monthly_1950_2026.nc
+  godas_glob: subsurface/godas_pottmp_*_eqpac_0_350m.nc
+  # Phase 4 wind-regime diagnostics.
+  wind_monthly: wind_indices/ncep_r1_uflx_monthly_1950_202602_eqpac.nc
+
+audit:
+  start: 1982-01-01
+  end: 2026-10-01
+  lag_months: [-18, 18]
+  cpc_validation_baseline: [1991-01-01, 2020-12-01]
+  wwv_validation_baseline: [1981-01-01, 2010-12-01]
+
+d20:
+  definition: 20C potential-temperature depth
+  source_variable: pottmp
+  source_units: K
+  depth_units: m
+  isotherm_c: 20.0
+  lat_min: -5.0
+  lat_max: 5.0
+  lon_min: 120.0
+  lon_max: 280.0
+  min_valid_fraction: 0.80
+
+model:
+  # Unit declarations document the RO state, tendency, and coefficient conventions.
+  state_units: [degree_C, m]
+  tendency_units: [degree_C/month, m/month]
+  rate_units: 1/month
+  F1_units: degree_C/month/m
+  F2_units: m/month/degree_C
+  b_units: 1/degree_C^2/month
+  c_units: 1/degree_C/month
+  initial_train_months: 180
+  finite_difference_schemes: [forward, centered]
+  bootstrap_block_months: 12
+  bootstrap_replicates: 2000
+  random_seed: 20261211
+  leads: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  hindcast_estimator: ols
+  ensemble_size: 200
+  # Selected by mean Fair CRPS over leads 1-6; search-grid boundary hits are reported.
+  observation_noise_multipliers: [0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0]
+  covariance_tuning_months: 36
+  covariance_tuning_leads: [1, 2, 3, 4, 5, 6]
+  enkf_covariance_inflation: 1.0
+  comparison_leads: [3, 6, 9, 12]
+  paired_comparison_baselines: ["M3/sst", "AR1", "Persistence"]
+  diagnostic_bootstrap_replicates: 2000
+
+forecast:
+  origins_start: 1997-01-01
+  origins_end: 2026-10-01
+
+events:
+  "1997_98": [1997-01-01, 1998-12-01]
+  "2015_16": [2015-01-01, 2016-12-01]
+  "2020_23": [2020-01-01, 2023-03-01]
+  "2023_24": [2023-04-01, 2024-12-01]
+  "2025_26": [2025-01-01, 2026-10-01]
+
+# Explicit display origins; event windows above remain start/end pairs for diagnostics.
+plot_origin:
+  "1997_98": 1997-01-01
+  "2015_16": 2015-01-01
+  "2020_23": 2020-02-01
+  "2023_24": 2023-02-01
+  "2025_26": 2025-11-01
+
+plot:
+  dpi: 300
+  colormap: coolwarm
+  font_family: DejaVu Sans

@@ -1,0 +1,11 @@
+PHASE5_SUMMARY
+config=configs/default.yaml
+wrote=results/SUMMARY.md
+best_forward_bic=M3/mle bic=2251.645734
+best_lead12=M3/joint rmse_C=0.828899
+persistence_lead12_rmse_C=1.246609
+source=results/tables/phase2_parameters.csv
+source=results/tables/phase2_bootstrap_ci.csv
+source=results/tables/paired_block_bootstrap.csv
+source=results/tables/calibration_audit.csv
+source=results/tables/state_dependent_variance.csv
